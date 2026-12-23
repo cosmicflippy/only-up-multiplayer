@@ -15,10 +15,15 @@ You only do this once. After that, the mod updates itself when the game starts.
 
 - A MULTIPLAYER button in the main menu: host, or join a Steam friend
 - Everybody's height and latest milestone, and names above heads
+- Saved climbs: continue another day, or rejoin after losing the connection
+- Race mode with a countdown, times at every milestone and results at the top
+- Falls and time in the lead for everybody (hold Tab)
+- Watch a friend (hold V) and mark a place for everybody (Q)
+- Practice from any milestone you have reached
 - Fair pausing: whoever keeps playing during a pause waits just as long afterwards
 - Separate slow motion for each player
 - Call elevators and other rides back with E
-- Zoom with the mouse wheel
+- Zoom with the mouse wheel, with a more responsive mouse and camera
 - Mouse sensitivity, Invert Mouse Y and sound volume are remembered
 
 ## What the installer changes
