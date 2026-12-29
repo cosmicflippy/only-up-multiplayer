@@ -1,0 +1,33 @@
+# Milestones shown next to each player's name, from lowest to highest.
+# Names and places come from the Only Up! speedrunning community's autosplitter
+# (wRadion, MkLoM, traumvogel, t0mz3r, NeKRooZz), linked from speedrun.com/only_up:
+# https://github.com/Edgarflc/autosplitter_only_up
+# Broken Road is called "Road Dog" there.
+# Shortcuts and collectibles are left out, so these all lie on the normal route.
+#
+# name | X | Y | Z | radius   (game units: 100 = 1 metre)
+Pipe Maze | 2433 | 5994 | 1944 | 106
+Train Station | 3537 | 17051 | 9917 | 1600
+Oil Refinery | 4623 | 4868 | 33884 | 170
+Factory | 1141 | 5484 | 43328 | 250
+Subway | 2257 | 18548 | 48139 | 1254
+Cranes | 163 | 9072 | 53294 | 1000
+Wind Turbine | -576 | 5429 | 60236 | 359
+Broken Road | -5965 | 19768 | 67297 | 1405
+Storage | -3051 | 22350 | 74827 | 1935
+Supermarket | -1961 | 10287 | 79651 | 1074
+Highway | 5434 | 8708 | 83708 | 814
+Big Wheel | -4061 | 8050 | 89914 | 313
+Fake Winner | 2936 | 8173 | 105057 | 2921
+Heaven | -418 | 15277 | 138394 | 1101
+The Hand | 1065 | 3701 | 156054 | 453
+Chess | -1537 | 3882 | 171863 | 1392
+Ship | -12363 | 21184 | 189660 | 984
+Cannon | -1210 | 9218 | 198943 | 50
+Helicopter | 3035 | -510 | 216340 | 89
+Golden Apple | 1006 | 24692 | 244610 | 97
+Dragon Maze | 2280 | 18551 | 260399 | 291
+Hoverboard | -2243 | 9062 | 270368 | 120
+Space | 1354 | 15993 | 283501 | 3000
+# The ending starts here. Reached exactly when the game starts its last scene.
+Spaceship | -4974 | 19335 | 324244 | 1000

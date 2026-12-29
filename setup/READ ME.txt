@@ -1,0 +1,70 @@
+ONLY UP! MULTIPLAYER
+====================
+Play Only Up! with up to 3 friends. Everyone needs the game in their own Steam
+library. This download has no game files.
+
+1. GET THE RIGHT GAME VERSION (July 4, 2023)
+   Played with an earlier version of this mod? You have it already. Go to 2.
+   a. Install Only Up! from your Steam library as usual.
+   b. Press Windows+R, type  steam://open/console  and press Enter.
+   c. In Steam's Console tab, paste this line and press Enter:
+        download_depot 2381590 2381591 5048365738277437287
+   d. Wait until it says "Depot download complete". It is about 5 GB and shows
+      no progress. The message also says which folder it was saved in.
+   e. In your library, right-click Only Up! > Manage > Browse local files.
+      Delete what is in that folder, then copy in everything from the folder
+      named in step d.
+   From now on, don't use "Verify integrity of game files" for this game.
+   It would bring back the newer version.
+
+2. INSTALL
+   a. Close the game. Unzip this whole download anywhere.
+   b. Run Install.bat. It finds the game and checks its version. If needed, it
+      asks before downloading UE4SS, a free open-source mod loader.
+   Windows may warn about an unknown publisher: choose More info > Run anyway.
+   You only do this once. After that, the mod looks for updates every time the
+   game starts. A small window may appear for a moment while it does.
+
+3. PLAY
+   You and the host must be friends on Steam.
+   Start Only Up! from your Steam library and choose MULTIPLAYER.
+   - One player chooses HOST, then what to play, and waits until they are in
+     the level:
+       CONTINUE    your last climb. Everybody returns to their own last place.
+       NEW CLIMB   everybody starts at the bottom.
+       RACE        press G in the level to start the countdown. Pauses don't
+                   count. The last milestone, Space, is the finish.
+       PRACTICE    start from a milestone you have reached. Never saved. Press R
+                   to go back to it after a fall. Shown once there is one.
+   - The others choose JOIN and pick the host's name. Joining can take a
+     minute. If you are still at the menu after two minutes, it didn't work.
+   - To leave: press Esc and choose Leave Game.
+   - When somebody pauses, you see a notice with a timer. Keep playing until
+     you are somewhere safe, then press Esc to pause too. When everybody has
+     resumed, you stand still for as long as you kept playing.
+   - Turn the mouse wheel to zoom in and out.
+   - Hold Tab to see everybody's falls and time in the lead.
+   - Hold V to watch a friend. Press it again for the next one. Your own
+     character can still move and fall meanwhile!
+   - Press Q to mark the place in the middle of your screen for everybody.
+   - Did somebody take the elevator, drone, hand or ship? Stand near where it
+     starts and press E to call it back. It turns around at once, even with
+     somebody on it.
+   - The dragon goes back to its start when the next player rides up the last
+     elevator before it. Then only that player can start it.
+   - Mouse sensitivity, Invert Mouse Y and Sound volume are remembered.
+
+   Climbs are saved by themselves while you play, also when you play alone
+   with HOST. Falls count: leave during a big fall and you return falling.
+   CONTINUE always means the last climb you hosted for more than a minute.
+
+IF SOMETHING GOES WRONG
+   No MULTIPLAYER button: start the game from Steam, not from OnlyUP.exe.
+   Camera or controls stuck: press F6 in the game.
+   "Older version" notice: close the game and start it again to update.
+   Anything else: send the files that start with "log_" from this folder:
+      OnlyUP\Binaries\Win64\ue4ss\Mods\OnlyUpMultiplayer
+   They can contain Steam names, so send them privately.
+
+REMOVE IT
+   Run Uninstall.bat from this download.
