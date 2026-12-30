@@ -35,8 +35,12 @@ end
 
 -- Failures are always reported, once per distinct error.
 local reported = {}
+-- What holds up the picture for a quarter of a second or longer is written down too.
 local function try(what, fn)
+    local began = os.clock()
     local ok, res = pcall(fn)
+    local took = os.clock() - began
+    if took > 0.25 then log(string.format("SLOW: %s took %.2f s", what, took)) end
     if ok then return res end
     local text = "ERROR in " .. what .. ": " .. tostring(res):gsub("\r?\n.*", "")
     if not reported[text] then
@@ -639,6 +643,7 @@ players.start({
     warning = versions.warning,
 })
 versions.start({
+    mode = climb.mode,
     root = ROOT, version = VERSION, log = log, try = try, valid = valid, shorten = players.shorten,
     state = function() return role, connected and not failed end,
     controller = controller,
@@ -672,11 +677,15 @@ local parts = {
     raceTimes = function() return require("race").times() end,
 }
 require("link").start(parts)
-for _, name in ipairs({ "records", "stats", "race", "watch", "repair" }) do
+for _, name in ipairs({ "records", "stats", "race", "watch", "repair", "swim", "train", "pass", "effects" }) do
     local part = require(name)
     part.start(parts)
     players.follow(name, part.tick, part.reset)
 end
+
+local trophies = require("trophies")
+trophies.start(parts)
+players.follow("trophies", trophies.tick, trophies.reset)
 
 local motion = require("motion")
 motion.start({

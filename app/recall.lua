@@ -8,12 +8,13 @@
 --
 --  Every PC moves its own copy of a ride, so the host decides and tells everybody.
 --  sync.lua keeps those copies in the same place.
---  The dragon has its own rules, see dragon.lua.
+--  The dragon has its own rules, see dragon.lua, and so has the swimming turtle, see swim.lua.
 -- ============================================================================
 local Recall = {}
 local Ui = require("ui")
 local Dragon = require("dragon")
 local Sync = require("sync")
+local Swim = require("swim")
 
 local PREFIX    = "OUMC_"
 local KEY       = "E"
@@ -56,7 +57,7 @@ local function findRides()
             local actor = timer:GetOwner()
             local kind = valid(actor) and RIDES[nameOf(actor:GetClass())]
             local name = kind and nameOf(actor)
-            if kind and not rides[name] and not name:find("^Default__") and valid(actor.Box) then
+            if kind and not rides[name] and not name:find("^Default__") and valid(actor.Box) and not Swim.owns(actor) then
                 local at, size = actor.Box:K2_GetComponentLocation(), actor.Box:GetScaledBoxExtent()
                 rides[name] = {
                     name = name, actor = actor, timer = timer, box = actor.Box, oneWay = kind.oneWay, stays = kind.stays,

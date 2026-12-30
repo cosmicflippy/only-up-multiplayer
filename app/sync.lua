@@ -80,15 +80,41 @@ local function onGround(pawn)
     return groundAt ~= nil and os.clock() - groundAt < NUDGED
 end
 
+local function standsOn(r, pawn)
+    local base = pawn.BasedMovement.MovementBase
+    if not valid(base) then return false end
+    local owner = base:GetOwner()
+    return valid(owner) and owner:GetAddress() == r.actor:GetAddress()
+end
+
+-- Has it already left with somebody else, while this player still waits beside it?
+local function leftWithout(r, pawn)
+    local function going(id, s)
+        if not s or s.way <= 0 or s.coming or os.clock() - s.heard > FRESH then return false end
+        for _, p in ipairs(net.pawns()) do if idOf(p) == id then return standsOn(r, p) end end
+        return false
+    end
+    if net.state() ~= "host" then return r.driver ~= nil and r.driver ~= idOf(pawn) and going(r.driver, r.truth) end
+    for id, s in pairs(r.reports or {}) do if going(id, s) then return true end end
+    return false
+end
+
 -- With this player on board, a ride that was not called back goes forward. Somebody who only
 -- waits at its start is not on board: the game takes them for a passenger as soon as a ride
 -- coming down touches them, and it then went up and down in front of them without arriving.
 -- Close to its start such a ride arrives first (held), even if it lifts them up a little, and
--- then leaves with whoever is on it.
+-- then leaves with whoever is on it. It is not held back from somebody else who already rides it.
 -- Gives back the new direction if it was changed.
 local function keepGoing(r, pawn)
     if r.stays or called(r) or not r.box:IsOverlappingActor(pawn) then return end
     local waiting, at = onGround(pawn), r.timer:GetPlaybackPosition()
+    if (waiting or r.held) and r.back and leftWithout(r, pawn) then
+        r.back, r.held = nil, nil
+        if r.timer:IsPlaying() and not r.timer:IsReversing() then return end
+        r.owed = true
+        r.timer:Play()
+        return 1
+    end
     if waiting and r.back and at < r.timer:GetTimelineLength() * ARRIVING then r.held = true end
     if not r.timer:IsPlaying() then
         if r.back and not waiting and at <= EDGE then
@@ -153,7 +179,11 @@ local function follow(r, truth, pc, mine)
     if truth.way == 0 then
         free(r)
         if mine.way ~= 0 then r.timer:Stop() end
-        if math.abs(mine.at - truth.at) > CLOSE then
+        -- This player has just started it, and the other one, who only waits at its start, has not
+        -- heard of that yet. It is put right to the start and remembered, so that keepGoing lets it leave.
+        local starting = mine.way > 0 and mine.aboard and truth.at <= EDGE
+        if starting then r.back = true end
+        if math.abs(mine.at - truth.at) > (starting and 0 or CLOSE) then
             -- With the player on board, the last bit is travelled instead of jumped.
             if mine.aboard and math.abs(mine.at - truth.at) > JUMP / 2 then
                 if truth.at > mine.at then r.timer:Play() else r.timer:Reverse() end
@@ -204,12 +234,18 @@ local function choose(r, me, pawns, mine)
         return s ~= nil and s.aboard and clock - s.heard < FRESH
     end
     local here, nearest, least = false, nil, nil
+    local beside, rider = false, nil        -- the driver only waits next to it, and somebody else stands on it
     for _, pawn in ipairs(pawns) do
         local id = idOf(pawn)
+        if onIt(id) then
+            if standsOn(r, pawn) then rider = rider or id
+            elseif id == r.driver then beside = pawn.CharacterMovement.MovementMode == 1 end
+        end
         local d = distance(r, pawn)
         if id == r.driver then here, d = true, d * NEARER end
         if not least or d < least then nearest, least = id, d end
     end
+    if beside and rider then return rider end
     if here and onIt(r.driver) then return r.driver end
     for _, pawn in ipairs(pawns) do if onIt(idOf(pawn)) then return idOf(pawn) end end
     return nearest

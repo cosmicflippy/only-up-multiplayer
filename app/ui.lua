@@ -290,7 +290,7 @@ function Ui.text(pc, kind, words)
 end
 
 -- --------------------------------------------------------------------- table
-local COLUMNS, LINES = 7, 5
+local COLUMNS, LINES = 8, 5
 local grid = nil
 local function buildTable(pc)
     local widget, tree = Ui.newWidget(pc)

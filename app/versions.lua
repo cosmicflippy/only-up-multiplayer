@@ -3,6 +3,7 @@
 --
 --  Each joined player tells the host their version, and the host answers with its own.
 --  Versions before 16 say nothing, so silence means an old version.
+--  Different versions may build different extra maps, so there the warning stays as long as they differ.
 -- ============================================================================
 local Versions = {}
 
@@ -28,13 +29,15 @@ local function gameBuild()
     return size
 end
 
-local function warn(title, small)
-    queue[#queue + 1] = { title = title, big = "", small = small }
+local function warn(them, title, small)
+    them.differs = true
+    queue[#queue + 1] = { title = title, big = "", small = small, them = them }
     net.log("WARNING: " .. title .. ". " .. small)
 end
 
 local function compare(who, them, name)
     if them.warned then return end
+    them.differs = false
     if them.version and them.version == net.version and them.build == build then
         them.warned = true
         net.log("same versions as " .. who)
@@ -44,12 +47,12 @@ local function compare(who, them, name)
     them.warned = true
     local theirs = them.version or 0
     if theirs < net.version then
-        warn(name .. " has an older version of multiplayer", "They need to restart the game to update")
+        warn(them, name .. " has an older version of multiplayer", "They need to restart the game to update")
     elseif theirs > net.version then
-        warn("Your version of multiplayer is older", "Restart the game to update")
+        warn(them, "Your version of multiplayer is older", "Restart the game to update")
     end
     if them.version and them.build ~= build then
-        warn(name .. " has a different version of Only Up!", "The map may not match")
+        warn(them, name .. " has a different version of Only Up!", "The map may not match")
     end
 end
 
@@ -83,14 +86,27 @@ local function listen()
     end)
 end
 
+local function stillDiffers(w)
+    if not w.them.differs then return false end
+    if w.them == host then return true end
+    for _, them in pairs(players) do if w.them == them then return true end end
+    return false
+end
+
 -- What should be on screen now, or nil. Asked by players.lua, which owns the notice.
 function Versions.warning()
     if #queue == 0 then return nil end
+    local stay = net.mode() == "test"
+    if stay then
+        for i = #queue, 1, -1 do if not stillDiffers(queue[i]) then table.remove(queue, i) end end
+        if #queue == 0 then shownAt = nil return nil end
+    end
     shownAt = shownAt or os.time()
     if os.time() - shownAt >= SHOW_FOR then
-        table.remove(queue, 1)
+        local shown = table.remove(queue, 1)
         shownAt = nil
-        return nil
+        if not stay then return nil end
+        queue[#queue + 1] = shown       -- several take turns
     end
     return queue[1]
 end

@@ -12,6 +12,7 @@
 -- ============================================================================
 local Players = {}
 local Ui = require("ui")
+local Trophies = require("trophies")
 
 local TICK_MS      = 50
 local START_Z      = -2838      -- height of a character standing at the start
@@ -377,11 +378,17 @@ local function buildPanel(pc)
         local row = construct("HorizontalBox", tree)
         local height = construct("SizeBox", tree)
         height:SetWidthOverride(104)
-        local r = { row = row, height = label(18, 1), name = label(14, 1), place = label(11, 0.8), shown = {} }
+        local r = { row = row, height = label(18, 1), name = label(14, 1), prize = Ui.label(tree, { size = 11, color = { 1, 0.8, 0.35 } }), place = label(11, 0.8), shown = {} }
         height:AddChild(r.height)
         row:AddChildToHorizontalBox(height):SetVerticalAlignment(2)
         local words = construct("VerticalBox", tree)
-        words:AddChildToVerticalBox(r.name)
+        local title = construct("HorizontalBox", tree)
+        title:AddChildToHorizontalBox(r.name):SetVerticalAlignment(2)
+        local beside = title:AddChildToHorizontalBox(r.prize)
+        beside:SetVerticalAlignment(2)
+        beside:SetPadding({ Left = 10, Top = 0, Right = 0, Bottom = 0 })
+        r.prize:SetVisibility(COLLAPSED)
+        words:AddChildToVerticalBox(title)
         words:AddChildToVerticalBox(r.place)
         row:AddChildToHorizontalBox(words):SetVerticalAlignment(2)
         column:AddChildToVerticalBox(row):SetPadding({ Left = 0, Top = 5, Right = 0, Bottom = 5 })
@@ -417,6 +424,7 @@ local function drawPanel(pc, list)
         if p then
             show(r, "height", p.metres .. " m", function(v) r.height:SetText(FText(v)) end)
             show(r, "name", p.name, function(v) r.name:SetText(FText(v)) end)
+            show(r, "prize", Trophies.of(p.id) or "", function(v) r.prize:SetText(FText(v)) r.prize:SetVisibility(v == "" and COLLAPSED or NOT_CLICKABLE) end)
             show(r, "place", p.stop == IN_MENU and "Paused" or p.stop == WAITING and "Waiting" or milestones[p.milestone] and milestones[p.milestone].name or "Start", function(v) r.place:SetText(FText(v)) end)
             show(r, "opacity", p.mine and 1 or 0.8, function(v) r.row:SetRenderOpacity(v) end)
         end

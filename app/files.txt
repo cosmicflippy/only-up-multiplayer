@@ -3,9 +3,11 @@ checkpoints.txt
 climb.lua
 course.lua
 dragon.lua
+effects.lua
 link.lua
 menu.lua
 motion.lua
+pass.lua
 players.lua
 race.lua
 racemap.txt
@@ -14,7 +16,10 @@ records.lua
 repair.lua
 settings.lua
 stats.lua
+swim.lua
 sync.lua
+train.lua
+trophies.lua
 ui.lua
 update.cmd
 versions.lua

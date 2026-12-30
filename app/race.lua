@@ -12,6 +12,9 @@ local Ui = require("ui")
 local Link = require("link")
 local Records = require("records")
 local Stats = require("stats")
+local Trophies = require("trophies")
+local Pass = require("pass")
+local Effects = require("effects")
 
 local KEY       = "G"
 local COUNTDOWN = 5             -- seconds
@@ -41,6 +44,7 @@ local function beginCountdown(x, y, z, yaw, id)
     if not pc then return end
     phase, countFrom, clock, done, times = "count", os.clock(), 0, false, {}
     Stats.clear()
+    Effects.endShow()
     net.renewClimb(id)
     net.move({ x = x, y = y, z = z, yaw = yaw })
     hold(pc, true)
@@ -73,6 +77,8 @@ local function startRace()
     local id = net.newId()
     net.clearMilestones()
     first, finished = {}, 0
+    Trophies.restore()
+    net.try("new tries for the dragon", Pass.renew)
     for _, r in ipairs(Records.all()) do r.race = nil end
     Link.toAll("race", string.format("count %.1f %.1f %.1f %.1f %s", s.x, s.y, s.z, s.yaw, id))
     beginCountdown(s.x, s.y, s.z, s.yaw, id)
@@ -121,6 +127,8 @@ function Race.tick(role, pc, list, me, dt)
         if left <= 0 then
             phase, goUntil = "run", now + SHOW_GO
             hold(pc, false)
+            -- A joined player who still stood at the finish when the race was started has been given it again.
+            if role == "host" then net.clearMilestones() end
             if role == "host" then for _, r in ipairs(Records.all()) do if r.here then r.race = { seconds = 0 } end end end
             net.log("race started")
         end
