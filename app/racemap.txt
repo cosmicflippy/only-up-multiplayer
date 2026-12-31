@@ -555,7 +555,6 @@ piece | /Game/ConstructionSite/Meshes/IndustryPropsPack6/SM_Box01.SM_Box01 | 153
 piece | /Game/Meshes/SM_ControlTowerStairs.SM_ControlTowerStairs | 3070.1 | 12999.7 | 48687 | 18 | 1
 piece | /Game/Meshes/SM_Platform_01.SM_Platform_01 | 14 | 18926 | 42740 | 0 | 1
 piece | /Game/Meshes/SM_PlatformGrill_01.SM_PlatformGrill_01 | 152 | 17610 | 42260 | 0 | 1
-piece | /Game/Megascans/3D_Assets/Large_Metal_Plate_vj1tfaj/S_Large_Metal_Plate_vj1tfaj_lod5_Var1.S_Large_Metal_Plate_vj1tfaj_lod5_Var1 | -490 | 17900 | 43671 | 28 | 1
 piece | /Game/Meshes/SM_Platform_01.SM_Platform_01 | -570 | 16634 | 43959 | 292 | 0.4
 piece | /Game/Meshes/SM_Platform_01.SM_Platform_01 | -503 | 16468 | 43960 | 292 | 1
 piece | /Game/Meshes/SM_Platform_01.SM_Platform_01 | -499 | 16534 | 43959 | 292 | 0.2
@@ -597,7 +596,8 @@ piece | /Game/Meshes/SM_PlatformGrill_01.SM_PlatformGrill_01 | 112.3 | 18412.4 |
 piece | /Game/2_level_RailWAY/3_oldTrain/support_01.support_01 | -89.6 | 17735.9 | 43215.1 | -196.6 | 1
 piece | /Game/Meshes/SM_AirConditioner01.SM_AirConditioner01 | 3.8 | 17567.9 | 43415.1 | -75.9 | 1
 piece | /Game/Meshes/SM_Pipe_square_long.SM_Pipe_square_long | -231.2 | 17606.5 | 43615.1 | -279.3 | 1
-piece | /Game/ConstructionSite/Meshes/IndustryPropsPack6/SM_Box01.SM_Box01 | -535 | 17984 | 43755 | 118 | 0.9
+piece | /Game/ConstructionSite/Meshes/IndustryPropsPack6/SM_Box01.SM_Box01 | -365 | 17445 | 43755 | -24 | 0.9
+piece | /Game/Megascans/3D_Assets/Large_Metal_Plate_vj1tfaj/S_Large_Metal_Plate_vj1tfaj_lod5_Var1.S_Large_Metal_Plate_vj1tfaj_lod5_Var1 | -470 | 17232 | 43943 | 90 | 1
 piece | /Game/Meshes/SM_PlatformGrill_01.SM_PlatformGrill_01 | -424 | 16640 | 44143 | -45 | 1
 piece | /Game/Meshes/SM_PlatformGrill_01.SM_PlatformGrill_01 | -586 | 16636 | 44327 | -45 | 1
 piece | /Game/Meshes/SM_Platform_01.SM_Platform_01 | -375 | 16425 | 44510 | -45 | 0.6
